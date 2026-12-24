@@ -164,3 +164,40 @@ figcaption { color: var(--muted); font-size: .86rem; margin-top: .6rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Homepage two-column layout */
+#home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: center;
+    column-gap: 40px;
+}
+
+#home .hero-text {
+    min-width: 0;
+}
+
+#home .profile-photo {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+    max-width: 280px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #home {
+        grid-template-columns: 1fr;
+        row-gap: 25px;
+    }
+
+    #home .profile-photo {
+        grid-column: 1;
+        grid-row: 2;
+        margin-inline: auto;
+    }
+}
