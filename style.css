@@ -1,0 +1,154 @@
+/* Academic website | responsive, dependency-free stylesheet
+   1. Design tokens   2. Base styles   3. Navigation   4. Profile
+   5. Research cards  6. Publications  7. Footer       8. Responsive
+   Change the variables below to customize the entire website. */
+
+/* 1. Design tokens ------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --text: #202831;
+  --muted: #576473;
+  --accent: #245c82;
+  --accent-hover: #174361;
+  --border: #dce2e7;
+  --soft: #eef3f6;
+  --header-bg: rgba(250, 250, 249, 0.96);
+  --shadow: 0 8px 26px rgba(27, 43, 58, 0.07);
+  --radius: 12px;
+  --content-width: 1080px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11171e;
+    --surface: #18212b;
+    --text: #e6ebf0;
+    --muted: #aab7c4;
+    --accent: #91c9ed;
+    --accent-hover: #c2e3f8;
+    --border: #34414e;
+    --soft: #202e3c;
+    --header-bg: rgba(17, 23, 30, 0.96);
+    --shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
+  }
+}
+
+/* 2. Base styles --------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-decoration-thickness: 0.075em; text-underline-offset: 0.2em; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+h1, h2, h3 { margin: 0; color: var(--text); line-height: 1.2; }
+h1, h2 { font-family: var(--font-heading); font-weight: 500; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); letter-spacing: -0.045em; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -0.025em; }
+h3 { font-size: 1.13rem; font-weight: 650; }
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+.container { width: min(100%, var(--content-width)); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--border); }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.section-intro { color: var(--muted); max-width: 72ch; margin-bottom: 1.75rem; }
+.eyebrow { color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; margin-bottom: 0.65rem; }
+.muted { color: var(--muted); }
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 100; padding: .6rem 1rem; background: var(--surface); }
+.skip-link:focus { top: 1rem; }
+
+/* 3. Navigation ---------------------------------------------------------- */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--header-bg); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
+.nav-inner { min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+.site-name { color: var(--text); font-size: 1.1rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+.site-nav a { color: var(--muted); font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
+
+/* 4. Profile / homepage -------------------------------------------------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: center; gap: clamp(2rem, 6vw, 4rem); padding-block: clamp(3rem, 8vw, 6rem); }
+.hero .subtitle { color: var(--accent); font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 550; margin: .8rem 0 .15rem; }
+.affiliation { color: var(--muted); margin-bottom: 1.3rem; }
+.bio { max-width: 66ch; }
+.profile-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.profile-placeholder { display: grid; place-items: center; background: var(--soft); color: var(--muted); font-size: .85rem; text-align: center; padding: 1rem; }
+.profile-links, .publication-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.profile-links { margin-top: 1.4rem; }
+.profile-links a, .publication-links a, .button { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; border: 1px solid var(--border); border-radius: 6px; padding: .35rem .75rem; font-size: .85rem; font-weight: 550; text-decoration: none; line-height: 1.5; }
+.profile-links a:hover, .publication-links a:hover, .button:hover { background: var(--soft); border-color: var(--accent); }
+.button-primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.button-primary:hover { background: var(--accent-hover); color: var(--bg); border-color: var(--accent-hover); }
+
+/* 5. Research cards and individual project pages ------------------------- */
+.research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.research-card { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); transition: box-shadow .2s ease, border-color .2s ease; }
+.research-card:hover, .research-card:focus-within { box-shadow: var(--shadow); border-color: var(--accent); }
+.research-media { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--soft); }
+.research-media img, .research-media video { width: 100%; height: 100%; object-fit: cover; }
+/* Use .contain on a figure where cropping scientific data is undesirable. */
+.research-media.contain img, .research-media.contain video { object-fit: contain; }
+.media-placeholder { display: grid; place-items: center; color: var(--muted); font-size: .85rem; text-align: center; padding: 1rem; }
+.research-card-body { padding: 1.3rem 1.4rem 1.5rem; }
+.research-card h3 { margin-bottom: .6rem; }
+.research-card h3 a { color: inherit; text-decoration: none; }
+.research-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.research-card p { color: var(--muted); font-size: .94rem; line-height: 1.65; }
+.project-link { display: inline-block; font-size: .88rem; font-weight: 600; }
+.page-content { max-width: 780px; margin-inline: auto; padding-block: 3rem; }
+.page-content h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+.page-content h2 { margin: 2.5rem 0 1rem; }
+.page-content figure { margin: 2rem 0; }
+.page-content figure img, .page-content video { width: 100%; border-radius: 6px; }
+figcaption { color: var(--muted); font-size: .86rem; margin-top: .6rem; }
+
+/* 6. Publications, CV, contact ------------------------------------------ */
+.publication-list { list-style: none; padding: 0; margin: 0; }
+.publication { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .75rem 1.2rem; padding: 1.35rem 0; border-bottom: 1px solid var(--border); }
+.publication:first-child { padding-top: 0; }
+.publication:last-child { border-bottom: 0; }
+.publication-year { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.publication-title { font-size: 1.05rem; margin-bottom: .4rem; overflow-wrap: anywhere; }
+.publication-title a { color: var(--text); text-decoration: none; }
+.publication-title a:hover { color: var(--accent); text-decoration: underline; }
+.publication-authors, .publication-journal { font-size: .9rem; color: var(--muted); margin-bottom: .3rem; }
+.publication-authors strong { color: var(--text); }
+.publication-journal { font-style: italic; }
+.publication-links { margin-top: .65rem; }
+.publication-links a { padding: .2rem .55rem; font-size: .78rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.contact-grid a { overflow-wrap: anywhere; }
+.cv-entry { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.cv-entry h3 { margin-bottom: .3rem; }
+
+/* 7. Footer -------------------------------------------------------------- */
+.site-footer { border-top: 1px solid var(--border); padding-block: 1.8rem; color: var(--muted); font-size: .85rem; }
+.footer-inner { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; }
+
+/* 8. Responsive layout --------------------------------------------------- */
+@media (max-width: 700px) {
+  html { scroll-padding-top: 1rem; }
+  .site-header { position: static; }
+  .nav-inner { align-items: flex-start; flex-direction: column; gap: .5rem; padding-block: .9rem; }
+  .site-nav { gap: .4rem 1rem; }
+  .hero { grid-template-columns: 1fr; gap: 1.75rem; }
+  .hero .profile-photo { grid-row: 1; width: min(155px, 50vw); }
+  .research-grid, .contact-grid { grid-template-columns: 1fr; }
+  .publication { grid-template-columns: 1fr; gap: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
