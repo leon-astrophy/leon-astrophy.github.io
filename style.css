@@ -122,7 +122,7 @@ p:last-child { margin-bottom: 0; }
     display: block;
 }
 .tde-media {
-    aspect-ratio: 21 / 9;
+    aspect-ratio: 16 / 9;
 }
 
 .tde-media img {
