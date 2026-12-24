@@ -79,15 +79,23 @@ p:last-child { margin-bottom: 0; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
 
 /* 4. Profile / homepage -------------------------------------------------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 200px; align-items: center; gap: clamp(2rem, 6vw, 4rem); padding-block: clamp(3rem, 8vw, 6rem); }
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 8vw, 6rem);
+}
 .hero .subtitle { color: var(--accent); font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 550; margin: .8rem 0 .15rem; }
 .affiliation { color: var(--muted); margin-bottom: 1.3rem; }
 .bio { max-width: 66ch; }
-.profile-photo { width: 100%;
+.profile-photo {
+    width: 100%;
     height: auto;
     object-fit: contain;
     border-radius: 12px;
-    display: block; }
+    display: block;
+}
 .profile-placeholder { display: grid; place-items: center; background: var(--soft); color: var(--muted); font-size: .85rem; text-align: center; padding: 1rem; }
 .profile-links, .publication-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .profile-links { margin-top: 1.4rem; }
