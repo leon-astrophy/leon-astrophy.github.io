@@ -121,6 +121,14 @@ p:last-child { margin-bottom: 0; }
     object-position: center;
     display: block;
 }
+.tde-media {
+    aspect-ratio: 21 / 9;
+}
+
+.tde-media img {
+    object-fit: cover;
+    object-position: left top;
+}
 /* Use .contain on a figure where cropping scientific data is undesirable. */
 .research-media.contain img, .research-media.contain video { object-fit: contain; }
 .media-placeholder { display: grid; place-items: center; color: var(--muted); font-size: .85rem; text-align: center; padding: 1rem; }
