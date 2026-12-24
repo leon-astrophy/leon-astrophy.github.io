@@ -83,7 +83,11 @@ p:last-child { margin-bottom: 0; }
 .hero .subtitle { color: var(--accent); font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 550; margin: .8rem 0 .15rem; }
 .affiliation { color: var(--muted); margin-bottom: 1.3rem; }
 .bio { max-width: 66ch; }
-.profile-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.profile-photo { width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    display: block; }
 .profile-placeholder { display: grid; place-items: center; background: var(--soft); color: var(--muted); font-size: .85rem; text-align: center; padding: 1rem; }
 .profile-links, .publication-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .profile-links { margin-top: 1.4rem; }
