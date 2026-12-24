@@ -108,8 +108,19 @@ p:last-child { margin-bottom: 0; }
 .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
 .research-card { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); transition: box-shadow .2s ease, border-color .2s ease; }
 .research-card:hover, .research-card:focus-within { box-shadow: var(--shadow); border-color: var(--accent); }
-.research-media { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--soft); }
-.research-media img, .research-media video { width: 100%; height: 100%; object-fit: cover; }
+.research-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+.research-media img,
+.research-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
 /* Use .contain on a figure where cropping scientific data is undesirable. */
 .research-media.contain img, .research-media.contain video { object-fit: contain; }
 .media-placeholder { display: grid; place-items: center; color: var(--muted); font-size: .85rem; text-align: center; padding: 1rem; }
