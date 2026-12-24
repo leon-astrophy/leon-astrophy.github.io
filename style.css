@@ -124,10 +124,16 @@ p:last-child { margin-bottom: 0; }
 .tde-media {
     aspect-ratio: 16 / 9;
 }
-
 .tde-media img {
     object-fit: cover;
     object-position: left top;
+}
+.bh-media {
+    aspect-ratio: 16 / 9;
+}
+.bh-media img {
+    object-fit: cover;
+    object-position: center;
 }
 /* Use .contain on a figure where cropping scientific data is undesirable. */
 .research-media.contain img, .research-media.contain video { object-fit: contain; }
